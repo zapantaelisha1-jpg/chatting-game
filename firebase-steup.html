@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Firebase Setup Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .step {
+            background: #f9f5ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #9c6fe4;
+        }
+        code {
+            background: #e6e1ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .important {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔥 Firebase Setup Guide for Astel Chat</h1>
+    
+    <div class="step">
+        <h2>Step 1: Create Firebase Account</h2>
+        <p>Go to <a href="https://firebase.google.com" target="_blank">firebase.google.com</a></p>
+        <p>Click "Get Started" → Sign in with Google (free)</p>
+    </div>
+    
+    <div class="step">
+        <h2>Step 2: Create New Project</h2>
+        <p>1. Click "Create a project"</p>
+        <p>2. Name it: <code>astel-chat-global</code></p>
+        <p>3. Disable Google Analytics (optional)</p>
+        <p>4. Click "Create project"</p>
+    </div>
+    
+    <div class="step">
+        <h2>Step 3: Create Realtime Database</h2>
+        <p>1. In left menu, click "Build" → "Realtime Database"</p>
+        <p>2. Click "Create Database"</p>
+        <p>3. Choose location closest to you</p>
+        <p>4. Click "Next"</p>
+        <p>5. Choose "Start in test mode"</p>
+        <p>6. Click "Enable"</p>
+    </div>
+    
+    <div class="step">
+        <h2>Step 4: Get Firebase Config</h2>
+        <p>1. Click ⚙️ (settings) → "Project settings"</p>
+        <p>2. Scroll to "Your apps" section</p>
+        <p>3. Click "Web" (</html> icon)</p>
+        <p>4. Register app: Name it "Astel Chat"</p>
+        <p>5. Copy the config object (looks like this):</p>
+        <pre>
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "your-project.firebaseapp.com",
+    databaseURL: "https://your-project.firebaseio.com",
+    projectId: "your-project",
+    storageBucket: "your-project.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};</pre>
+    </div>
+    
+    <div class="step">
+        <h2>Step 5: Update Your Code</h2>
+        <p>1. Open <code>index.html</code> in VS Code</p>
+        <p>2. Find line with <code>const firebaseConfig = {</code></p>
+        <p>3. Replace with your actual Firebase config</p>
+    </div>
+    
+    <div class="step">
+        <h2>Step 6: Test Your Chat</h2>
+        <p>1. Save all files</p>
+        <p>2. Open <code>index.html</code> in browser</p>
+        <p>3. Enter name and join</p>
+        <p>4. Open same page in another browser/device</p>
+        <p>5. Chat between them!</p>
+    </div>
+    
+    <div class="important">
+        <h3>💡 Tips:</h3>
+        <p>• Firebase free tier supports up to 100 simultaneous users</p>
+        <p>• Works worldwide automatically</p>
+        <p>• No server setup needed!</p>
+    </div>
+</body>
+</html>
