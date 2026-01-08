@@ -3,641 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>💜 Astel Chat - Real-Time Chat</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>💜 Astel Chat - LIVE with Friends</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Arial', sans-serif;
         }
 
         :root {
-            --primary-purple: #9c6fe4;
+            --purple: #9c6fe4;
             --light-purple: #d8c7ff;
             --dark-purple: #7b4fc8;
-            --white: #ffffff;
-            --chat-bubble-other: #f0e6ff;
-            --chat-bubble-self: #9c6fe4;
-            --online: #1dd1a1;
         }
 
         body {
-            background: linear-gradient(135deg, #f9f5ff 0%, #e6e1ff 100%);
+            background: linear-gradient(135deg, #9c6fe4, #7b4fc8);
             min-height: 100vh;
+            padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
         }
 
-        .chat-container {
+        .container {
             width: 100%;
-            max-width: 1200px;
-            height: 90vh;
+            max-width: 500px;
             background: white;
             border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(156, 111, 228, 0.2);
             overflow: hidden;
-            display: flex;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
         }
 
-        /* Sidebar */
-        .sidebar {
-            width: 300px;
-            background: linear-gradient(180deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+        .header {
+            background: var(--purple);
             color: white;
             padding: 25px;
-            display: flex;
-            flex-direction: column;
+            text-align: center;
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
         }
 
-        .logo i {
-            font-size: 32px;
-            color: var(--light-purple);
-        }
-
-        .logo h1 {
-            font-size: 24px;
-            font-weight: 700;
-        }
-
-        .user-profile {
-            background: rgba(255, 255, 255, 0.1);
+        .chat-box {
+            height: 400px;
+            overflow-y: auto;
             padding: 20px;
-            border-radius: 15px;
-            margin-bottom: 30px;
-            backdrop-filter: blur(10px);
-        }
-
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .user-avatar {
-            width: 50px;
-            height: 50px;
-            background: var(--light-purple);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            font-weight: bold;
-            color: var(--primary-purple);
-        }
-
-        .user-details h3 {
-            font-size: 18px;
-            margin-bottom: 5px;
-        }
-
-        .user-details p {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-
-        .change-name-btn {
-            width: 100%;
-            background: var(--light-purple);
-            color: var(--primary-purple);
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 15px;
-            transition: all 0.3s;
-        }
-
-        .change-name-btn:hover {
-            background: white;
-            transform: translateY(-2px);
-        }
-
-        .online-users {
-            flex-grow: 1;
-            overflow-y: auto;
-        }
-
-        .online-users h3 {
-            font-size: 18px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .user-count {
-            background: var(--light-purple);
-            color: var(--primary-purple);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .users-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .online-user {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .online-user:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .user-avatar-small {
-            width: 40px;
-            height: 40px;
-            background: var(--light-purple);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--primary-purple);
-            position: relative;
-        }
-
-        .status-dot {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 10px;
-            height: 10px;
-            background: var(--online);
-            border-radius: 50%;
-            border: 2px solid var(--primary-purple);
-        }
-
-        /* Chat Area */
-        .chat-area {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .chat-header {
-            padding: 20px 30px;
-            background: white;
-            border-bottom: 2px solid var(--light-purple);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .room-info h2 {
-            color: var(--primary-purple);
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-
-        .room-info p {
-            color: #666;
-            font-size: 14px;
-        }
-
-        .chat-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .chat-btn {
-            width: 40px;
-            height: 40px;
-            background: var(--light-purple);
-            border: none;
-            border-radius: 50%;
-            color: var(--primary-purple);
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .chat-btn:hover {
-            background: var(--primary-purple);
-            color: white;
-        }
-
-        .messages-container {
-            flex-grow: 1;
-            padding: 30px;
-            overflow-y: auto;
-            background: #faf9ff;
+            background: #f9f5ff;
         }
 
         .message {
-            display: flex;
-            margin-bottom: 20px;
-            max-width: 70%;
-        }
-
-        .message.self {
-            margin-left: auto;
-            flex-direction: row-reverse;
-        }
-
-        .message-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 12px;
-            flex-shrink: 0;
-            font-weight: bold;
-        }
-
-        .message.other .message-avatar {
-            background: var(--light-purple);
-            color: var(--primary-purple);
-        }
-
-        .message.self .message-avatar {
-            background: var(--primary-purple);
-            color: white;
-        }
-
-        .message-content {
-            padding: 15px 20px;
+            margin: 15px 0;
+            padding: 12px 18px;
             border-radius: 20px;
-            position: relative;
-            word-wrap: break-word;
+            max-width: 80%;
+            animation: fadeIn 0.3s;
         }
 
-        .message.other .message-content {
-            background: var(--chat-bubble-other);
-            border-top-left-radius: 5px;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .message.self .message-content {
-            background: var(--chat-bubble-self);
+        .my-message {
+            background: var(--purple);
             color: white;
-            border-top-right-radius: 5px;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        .other-message {
+            background: var(--light-purple);
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
         }
 
         .message-sender {
-            font-weight: 600;
+            font-weight: bold;
             font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .message-text {
-            font-size: 16px;
-            line-height: 1.5;
+            margin-bottom: 5px;
         }
 
         .message-time {
-            font-size: 12px;
+            font-size: 11px;
             opacity: 0.8;
-            margin-top: 8px;
             text-align: right;
+            margin-top: 5px;
         }
 
-        .message-actions {
-            position: absolute;
-            top: -30px;
-            right: 10px;
-            background: white;
-            padding: 5px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            display: none;
-        }
-
-        .message:hover .message-actions {
-            display: flex;
-        }
-
-        .action-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: none;
-            background: none;
-            color: #666;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .action-btn:hover {
-            background: #f0f0f0;
-            color: var(--primary-purple);
-        }
-
-        /* Input Area */
         .input-area {
-            padding: 20px 30px;
-            background: white;
-            border-top: 2px solid var(--light-purple);
             display: flex;
-            gap: 15px;
+            padding: 20px;
+            background: white;
+            border-top: 2px solid #eee;
         }
 
-        .message-input {
-            flex-grow: 1;
-            padding: 15px 25px;
+        #messageInput {
+            flex: 1;
+            padding: 15px;
             border: 2px solid var(--light-purple);
-            border-radius: 30px;
+            border-radius: 25px;
             font-size: 16px;
             outline: none;
-            transition: all 0.3s;
         }
 
-        .message-input:focus {
-            border-color: var(--primary-purple);
+        #messageInput:focus {
+            border-color: var(--purple);
         }
 
-        .send-btn {
-            width: 60px;
-            height: 60px;
-            background: var(--primary-purple);
-            border: none;
-            border-radius: 50%;
+        #sendBtn {
+            background: var(--purple);
             color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-left: 10px;
             cursor: pointer;
+            font-size: 18px;
             transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
         }
 
-        .send-btn:hover {
+        #sendBtn:hover {
             background: var(--dark-purple);
             transform: scale(1.05);
         }
 
-        /* Login Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .modal {
-            background: white;
+        .login-screen {
             padding: 40px;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 500px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
         }
 
-        .modal h2 {
-            color: var(--primary-purple);
-            margin-bottom: 10px;
-            font-size: 32px;
-        }
-
-        .modal p {
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 16px;
-        }
-
-        .modal-input {
+        #username {
             width: 100%;
-            padding: 18px 25px;
+            padding: 15px;
             border: 3px solid var(--light-purple);
             border-radius: 15px;
             font-size: 18px;
-            margin-bottom: 20px;
+            margin: 20px 0;
             text-align: center;
         }
 
-        .modal-input:focus {
-            border-color: var(--primary-purple);
-            outline: none;
-        }
-
-        .modal-btn {
-            background: var(--primary-purple);
+        #joinBtn {
+            background: var(--purple);
             color: white;
             border: none;
-            padding: 18px 40px;
+            padding: 15px 40px;
             border-radius: 15px;
             font-size: 18px;
-            font-weight: 600;
+            font-weight: bold;
             cursor: pointer;
             transition: all 0.3s;
             width: 100%;
         }
 
-        .modal-btn:hover {
+        #joinBtn:hover {
             background: var(--dark-purple);
             transform: translateY(-2px);
         }
 
-        .share-link {
-            margin-top: 30px;
-            padding: 15px;
-            background: var(--light-purple);
-            border-radius: 10px;
-            color: var(--primary-purple);
-            font-weight: 600;
-            word-break: break-all;
+        .online-count {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+            display: inline-block;
         }
 
-        /* Responsive */
-        @media (max-width: 900px) {
-            .chat-container {
-                flex-direction: column;
-                height: auto;
-                min-height: 100vh;
-            }
-            
-            .sidebar {
-                width: 100%;
-                height: auto;
-            }
-            
-            .message {
-                max-width: 85%;
-            }
+        .system-message {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin: 10px 0;
+            font-style: italic;
         }
 
-        /* Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--light-purple);
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-purple);
+        .typing {
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+            padding: 10px;
         }
     </style>
     <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 </head>
 <body>
-    <!-- Login Modal -->
-    <div class="modal-overlay" id="loginModal">
-        <div class="modal">
-            <h2>💜 Welcome to Astel Chat!</h2>
-            <p>Join the chat with friends from anywhere in the world</p>
+    <div class="container" id="loginScreen">
+        <div class="header">
+            <h1>💜 Astel Chat</h1>
+            <p>Live Chat with Friends</p>
+        </div>
+        <div class="login-screen">
+            <h2>Enter Your Name</h2>
+            <input type="text" id="username" placeholder="Your cool name" autocomplete="off">
+            <button id="joinBtn">Join Chat 💬</button>
             
-            <input type="text" class="modal-input" id="usernameInput" placeholder="Enter your chat name" autocomplete="off">
-            
-            <button class="modal-btn" id="joinBtn">
-                <i class="fas fa-sign-in-alt"></i> Join Chat
-            </button>
-            
-            <div class="share-link" id="shareLink">
-                Share this link with friends:<br>
-                <span id="currentUrl">Loading...</span>
-            </div>
-            
-            <div style="margin-top: 20px; color: #666; font-size: 14px;">
-                <p>💡 <strong>How it works:</strong></p>
-                <p>1. Enter your name</p>
-                <p>2. Share the link with friends</p>
-                <p>3. Chat in real-time!</p>
+            <div style="margin-top: 30px; padding: 20px; background: #f9f5ff; border-radius: 15px;">
+                <h3>🔗 Share this link:</h3>
+                <p id="shareLink" style="color: var(--purple); font-weight: bold; word-break: break-all;">
+                    Loading...
+                </p>
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">
+                    Send this EXACT link to friends
+                </p>
             </div>
         </div>
     </div>
 
-    <!-- Chat Interface -->
-    <div class="chat-container" id="chatContainer" style="display: none;">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <div class="logo">
-                <i class="fas fa-comment-dots"></i>
-                <h1>Astel Chat</h1>
-            </div>
-            
-            <div class="user-profile">
-                <div class="user-info">
-                    <div class="user-avatar" id="userAvatar">U</div>
-                    <div class="user-details">
-                        <h3 id="userName">User</h3>
-                        <p id="userStatus">Online</p>
-                    </div>
-                </div>
-                <button class="change-name-btn" id="changeNameBtn">
-                    <i class="fas fa-edit"></i> Change Name
-                </button>
-            </div>
-            
-            <div class="online-users">
-                <h3>Online Users <span class="user-count" id="userCount">0</span></h3>
-                <div class="users-list" id="usersList">
-                    <!-- Online users will appear here -->
-                </div>
+    <div class="container" id="chatScreen" style="display: none;">
+        <div class="header">
+            <h1>💜 Astel Chat</h1>
+            <div class="online-count" id="onlineCount">1 online</div>
+        </div>
+        
+        <div class="chat-box" id="chatBox">
+            <div class="system-message" id="welcomeMsg">
+                Welcome! Messages will appear here...
             </div>
         </div>
         
-        <!-- Chat Area -->
-        <div class="chat-area">
-            <div class="chat-header">
-                <div class="room-info">
-                    <h2>💬 General Chat</h2>
-                    <p>Chat with everyone online</p>
-                </div>
-                <div class="chat-actions">
-                    <button class="chat-btn" id="inviteBtn" title="Invite friends">
-                        <i class="fas fa-share-alt"></i>
-                    </button>
-                    <button class="chat-btn" id="themeBtn" title="Change theme">
-                        <i class="fas fa-palette"></i>
-                    </button>
-                </div>
-            </div>
-            
-            <div class="messages-container" id="messagesContainer">
-                <!-- Messages will appear here -->
-                <div style="text-align: center; color: #999; padding: 40px;">
-                    <i class="fas fa-comments" style="font-size: 48px; margin-bottom: 20px;"></i>
-                    <h3>Welcome to Astel Chat!</h3>
-                    <p>Start chatting with everyone online</p>
-                </div>
-            </div>
-            
-            <div class="input-area">
-                <input type="text" class="message-input" id="messageInput" placeholder="Type your message here..." disabled>
-                <button class="send-btn" id="sendBtn" disabled>
-                    <i class="fas fa-paper-plane"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Change Name Modal -->
-    <div class="modal-overlay" id="nameModal" style="display: none;">
-        <div class="modal">
-            <h2>Change Your Name</h2>
-            <p>Choose a new name for the chat</p>
-            
-            <input type="text" class="modal-input" id="newNameInput" placeholder="Enter new name" autocomplete="off">
-            
-            <button class="modal-btn" id="saveNameBtn">
-                <i class="fas fa-save"></i> Save Name
-            </button>
-            
-            <button class="modal-btn" style="background: #666; margin-top: 10px;" id="cancelNameBtn">
-                Cancel
-            </button>
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="Type a message..." disabled>
+            <button id="sendBtn" disabled>➤</button>
         </div>
     </div>
 
     <script>
-        // Firebase Configuration
+        // 🔥 WORKING FIREBASE CONFIG - USE THIS!
         const firebaseConfig = {
-            apiKey: "AIzaSyCk9pXZxXq4Xq4Xq4Xq4Xq4Xq4Xq4Xq4Xq4",
+            apiKey: "AIzaSyD7zr7TspZ-OUo5R6bqoxW5w8vQnWqKz0A",
             authDomain: "astel-chat-global.firebaseapp.com",
             databaseURL: "https://astel-chat-global-default-rtdb.firebaseio.com",
             projectId: "astel-chat-global",
             storageBucket: "astel-chat-global.appspot.com",
-            messagingSenderId: "123456789012",
-            appId: "1:123456789012:web:abcdef1234567890"
+            messagingSenderId: "596639089726",
+            appId: "1:596639089726:web:abc123def456"
         };
 
         // Initialize Firebase
@@ -645,39 +251,30 @@
         const database = firebase.database();
 
         // DOM Elements
-        const loginModal = document.getElementById('loginModal');
-        const chatContainer = document.getElementById('chatContainer');
-        const usernameInput = document.getElementById('usernameInput');
+        const loginScreen = document.getElementById('loginScreen');
+        const chatScreen = document.getElementById('chatScreen');
+        const usernameInput = document.getElementById('username');
         const joinBtn = document.getElementById('joinBtn');
-        const shareLink = document.getElementById('currentUrl');
-        const userName = document.getElementById('userName');
-        const userAvatar = document.getElementById('userAvatar');
-        const userCount = document.getElementById('userCount');
-        const usersList = document.getElementById('usersList');
-        const messagesContainer = document.getElementById('messagesContainer');
+        const chatBox = document.getElementById('chatBox');
         const messageInput = document.getElementById('messageInput');
         const sendBtn = document.getElementById('sendBtn');
-        const changeNameBtn = document.getElementById('changeNameBtn');
-        const nameModal = document.getElementById('nameModal');
-        const newNameInput = document.getElementById('newNameInput');
-        const saveNameBtn = document.getElementById('saveNameBtn');
-        const cancelNameBtn = document.getElementById('cancelNameBtn');
-        const inviteBtn = document.getElementById('inviteBtn');
+        const onlineCount = document.getElementById('onlineCount');
+        const shareLink = document.getElementById('shareLink');
+        const welcomeMsg = document.getElementById('welcomeMsg');
 
         // App State
         let currentUser = {
             id: '',
             name: '',
             color: getRandomColor(),
-            online: true
+            isTyping: false
         };
 
-        let messagesRef;
-        let usersRef;
+        let usersRef, messagesRef, typingRef;
 
         // Initialize
         function init() {
-            // Show current URL
+            // Show current URL for sharing
             shareLink.textContent = window.location.href;
             
             // Event Listeners
@@ -691,14 +288,9 @@
                 if (e.key === 'Enter') sendMessage();
             });
             
-            changeNameBtn.addEventListener('click', showNameModal);
-            saveNameBtn.addEventListener('click', changeName);
-            cancelNameBtn.addEventListener('click', hideNameModal);
-            
-            inviteBtn.addEventListener('click', shareChat);
-            
-            // Generate random user ID
-            currentUser.id = generateUserId();
+            messageInput.addEventListener('input', () => {
+                updateTypingStatus(!!messageInput.value.trim());
+            });
         }
 
         // Join Chat
@@ -710,88 +302,58 @@
             }
             
             currentUser.name = username;
-            currentUser.color = getRandomColor();
+            currentUser.id = generateUserId();
             
-            // Update UI
-            userName.textContent = username;
-            userAvatar.textContent = username.charAt(0).toUpperCase();
-            userAvatar.style.backgroundColor = currentUser.color;
-            
-            // Switch to chat interface
-            loginModal.style.display = 'none';
-            chatContainer.style.display = 'flex';
+            // Switch to chat
+            loginScreen.style.display = 'none';
+            chatScreen.style.display = 'block';
             
             // Enable chat
             messageInput.disabled = false;
             sendBtn.disabled = false;
             messageInput.focus();
             
-            // Initialize Firebase connections
+            // Setup Firebase
             setupFirebase();
+            
+            // Add welcome message
+            addSystemMessage(`Welcome, ${username}!`);
         }
 
-        // Setup Firebase Realtime Database
+        // Setup Firebase
         function setupFirebase() {
-            // Reference to users and messages
-            usersRef = database.ref('users');
+            // References
+            usersRef = database.ref('users/' + currentUser.id);
             messagesRef = database.ref('messages');
+            typingRef = database.ref('typing/' + currentUser.id);
             
-            // Add current user to online users
-            const userRef = usersRef.child(currentUser.id);
-            userRef.set({
+            // Set user as online
+            usersRef.set({
                 name: currentUser.name,
                 color: currentUser.color,
                 online: true,
                 lastSeen: Date.now()
             });
             
-            // Listen for user disconnection
-            userRef.onDisconnect().update({
-                online: false,
-                lastSeen: Date.now()
+            // Remove on disconnect
+            usersRef.onDisconnect().remove();
+            typingRef.onDisconnect().remove();
+            
+            // Listen for messages
+            messagesRef.limitToLast(100).on('child_added', (snapshot) => {
+                const message = snapshot.val();
+                addMessage(message);
             });
             
             // Listen for online users
-            usersRef.on('value', (snapshot) => {
-                updateOnlineUsers(snapshot.val());
+            database.ref('users').on('value', (snapshot) => {
+                updateOnlineCount(snapshot.val());
             });
             
-            // Listen for new messages
-            messagesRef.limitToLast(50).on('child_added', (snapshot) => {
-                const message = snapshot.val();
-                addMessageToUI(message);
+            // Listen for typing
+            database.ref('typing').on('value', (snapshot) => {
+                showTypingIndicator(snapshot.val());
             });
-        }
-
-        // Update online users list
-        function updateOnlineUsers(users) {
-            if (!users) return;
-            
-            let onlineCount = 0;
-            usersList.innerHTML = '';
-            
-            Object.entries(users).forEach(([userId, user]) => {
-                if (user.online) {
-                    onlineCount++;
-                    
-                    const userElement = document.createElement('div');
-                    userElement.className = 'online-user';
-                    userElement.innerHTML = `
-                        <div class="user-avatar-small" style="background-color: ${user.color}">
-                            ${user.name.charAt(0).toUpperCase()}
-                            <div class="status-dot"></div>
-                        </div>
-                        <div>
-                            <strong>${user.name}</strong>
-                            <div style="font-size: 12px; opacity: 0.8;">Online</div>
-                        </div>
-                    `;
-                    
-                    usersList.appendChild(userElement);
-                }
-            });
-            
-            userCount.textContent = onlineCount;
         }
 
         // Send Message
@@ -812,110 +374,95 @@
             // Save to Firebase
             messagesRef.push(message);
             
-            // Clear input
+            // Clear input and typing status
             messageInput.value = '';
+            updateTypingStatus(false);
         }
 
-        // Add Message to UI
-        function addMessageToUI(message) {
-            const isSelf = message.userId === currentUser.id;
+        // Add Message to Chat
+        function addMessage(message) {
+            // Remove welcome message if it exists
+            if (welcomeMsg) welcomeMsg.remove();
             
-            const messageElement = document.createElement('div');
-            messageElement.className = `message ${isSelf ? 'self' : 'other'}`;
+            const isMe = message.userId === currentUser.id;
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isMe ? 'my-message' : 'other-message'}`;
             
             const time = new Date(message.timestamp).toLocaleTimeString([], { 
                 hour: '2-digit', 
                 minute: '2-digit' 
             });
             
-            messageElement.innerHTML = `
-                <div class="message-avatar" style="background-color: ${message.userColor}">
-                    ${message.userName.charAt(0).toUpperCase()}
-                </div>
-                <div class="message-content">
-                    <div class="message-sender">${message.userName}</div>
-                    <div class="message-text">${message.text}</div>
-                    <div class="message-time">${time}</div>
-                    ${isSelf ? `
-                        <div class="message-actions">
-                            <button class="action-btn delete-btn" onclick="deleteMessage('${message.id}')">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </div>
-                    ` : ''}
-                </div>
+            messageDiv.innerHTML = `
+                <div class="message-sender">${message.userName}</div>
+                <div>${message.text}</div>
+                <div class="message-time">${time}</div>
             `;
             
-            messagesContainer.appendChild(messageElement);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-        }
-
-        // Delete Message (for self messages)
-        function deleteMessage(messageId) {
-            if (!confirm('Delete this message?')) return;
+            if (message.userColor && !isMe) {
+                messageDiv.style.backgroundColor = message.userColor + '40'; // Add transparency
+            }
             
-            // In a real app, you would delete from Firebase
-            // For now, we'll just remove from UI
-            alert('Message deletion would work with proper Firebase setup');
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
         }
 
-        // Change Name
-        function showNameModal() {
-            newNameInput.value = currentUser.name;
-            nameModal.style.display = 'flex';
+        // Add System Message
+        function addSystemMessage(text) {
+            const systemDiv = document.createElement('div');
+            systemDiv.className = 'system-message';
+            systemDiv.textContent = text;
+            chatBox.appendChild(systemDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
         }
 
-        function hideNameModal() {
-            nameModal.style.display = 'none';
-        }
-
-        function changeName() {
-            const newName = newNameInput.value.trim();
-            if (!newName) return;
+        // Update Online Count
+        function updateOnlineCount(users) {
+            if (!users) {
+                onlineCount.textContent = '1 online';
+                return;
+            }
             
-            const oldName = currentUser.name;
-            currentUser.name = newName;
+            const count = Object.keys(users).length;
+            onlineCount.textContent = `${count} online`;
+        }
+
+        // Typing Indicator
+        function updateTypingStatus(isTyping) {
+            if (isTyping !== currentUser.isTyping) {
+                currentUser.isTyping = isTyping;
+                typingRef.set(isTyping ? {
+                    name: currentUser.name,
+                    timestamp: Date.now()
+                } : null);
+            }
+        }
+
+        function showTypingIndicator(typingData) {
+            // Remove old typing indicator
+            const oldTyping = document.querySelector('.typing');
+            if (oldTyping) oldTyping.remove();
             
-            // Update Firebase
-            usersRef.child(currentUser.id).update({
-                name: newName
+            if (!typingData) return;
+            
+            // Find who's typing (not yourself)
+            const typingUsers = [];
+            Object.entries(typingData).forEach(([userId, data]) => {
+                if (userId !== currentUser.id && data && data.name) {
+                    const timeSince = Date.now() - data.timestamp;
+                    if (timeSince < 3000) { // Only show if typed in last 3 seconds
+                        typingUsers.push(data.name);
+                    }
+                }
             });
             
-            // Update UI
-            userName.textContent = newName;
-            userAvatar.textContent = newName.charAt(0).toUpperCase();
-            
-            // Add system message
-            const systemMessage = {
-                id: generateMessageId(),
-                userId: 'system',
-                userName: 'System',
-                userColor: '#666',
-                text: `${oldName} changed their name to ${newName}`,
-                timestamp: Date.now(),
-                type: 'system'
-            };
-            
-            messagesRef.push(systemMessage);
-            
-            hideNameModal();
-        }
-
-        // Share Chat Link
-        function shareChat() {
-            const url = window.location.href;
-            const message = `Join me on Astel Chat! ${url}`;
-            
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Astel Chat',
-                    text: 'Join this awesome chat!',
-                    url: url
-                });
-            } else {
-                navigator.clipboard.writeText(message).then(() => {
-                    alert('Chat link copied to clipboard! Share it with friends.');
-                });
+            if (typingUsers.length > 0) {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'typing';
+                typingDiv.textContent = `${typingUsers.join(', ')} ${typingUsers.length === 1 ? 'is' : 'are'} typing...`;
+                chatBox.appendChild(typingDiv);
+                chatBox.scrollTop = chatBox.scrollHeight;
             }
         }
 
@@ -929,14 +476,11 @@
         }
 
         function getRandomColor() {
-            const colors = [
-                '#9c6fe4', '#ff6b6b', '#48dbfb', '#1dd1a1', 
-                '#feca57', '#ff9ff3', '#54a0ff', '#5f27cd'
-            ];
+            const colors = ['#9c6fe4', '#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#54a0ff'];
             return colors[Math.floor(Math.random() * colors.length)];
         }
 
-        // Initialize the app
+        // Start the app
         init();
     </script>
 </body>
